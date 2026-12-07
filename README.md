@@ -1,9 +1,24 @@
 # MROBF
 
+[View the project on Rodrigo Gallardo’s website](https://www.rodrigogallardo.com/mrobf) · [Grasshopper definition](<grasshopper/FINAL%20SHAPE%20OPTIMIZED%20TRUSS.gh>)
+
 The project uses structural optimization to shape a concrete beam and augmented reality to guide excavation of its mold in earth. The reusable formwork was tested by casting a beam and scanning the cured result.
 
 The design archive contains several Grasshopper truss studies. The portfolio documents the connection between the selected profile, excavation, casting, and the scan. [ACADIA project entry](https://2026.acadia.org/schedule/?paper=335)
 
-**Research and design** · Rodrigo Gallardo. **Advisors** · Caitlin Mueller and Takehiko Nagakura. **Fabrication** · Mario Medina Vilela and Joaquin Tobar. **Support** · Hines Keeland Fabrication Lab and Morningside Academy for Design.
+## Weighting the beam objectives
 
-[Illustrated project on Rodrigo Gallardo’s portfolio](https://www.rodrigogallardo.com/mrobf)
+The `Expression` component combines three objectives. Each weight has its own slider, so the relative emphasis can change without rewiring the optimizer.
+
+```text
+J1*W1 + J2*W2 + J3*W3
+```
+
+| Component output | Connected input |
+| --- | --- |
+| `Number Slider` | `Expression · Variable W1` |
+| `Expression · Result` | `Radical · Objective` |
+
+The file records Karamba3D, Radical, MOO, Pufferfish, NGon, Kangaroo2, and Wombat. Before running MOO, set its `Directory` panel to a local output folder. That panel was cleared for publication. This is the archived optimization study. The fabrication drawings and casting sequence are on the project page.
+
+**Research and design** · Rodrigo Gallardo. **Advisors** · Caitlin Mueller and Takehiko Nagakura. **Fabrication** · Mario Medina Vilela and Joaquin Tobar. **Support** · Hines Keeland Fabrication Lab and Morningside Academy for Design.
